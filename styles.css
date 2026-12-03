@@ -1,13 +1,12 @@
 :root {
-  --paper: #ebe2d8;
-  --paper-soft: #f8f3ec;
-  --gold: #bd9360;
-  --gold-dark: #9b7047;
-  --olive: #858a74;
-  --ink: #4b443d;
-  --rose: #c3908a;
-  --champagne: #e3c5a0;
-  --taupe: #bda99b;
+  --paper: #e4f0e8;
+  --paper-soft: #f3faf5;
+  --jade: #36735d;
+  --jade-dark: #245341;
+  --ink: #345847;
+  --jade-mist: #cce4d6;
+  --jade-line: rgb(54 115 93 / 28%);
+  --jade-shadow: 27 66 51;
   --serif: "Times New Roman", Times, serif;
   --ui: Gotham, Montserrat, Arial, sans-serif;
 }
@@ -22,8 +21,8 @@ html {
 
 body {
   margin: 0;
-  color: var(--olive);
-  background: #f7f3ee;
+  color: var(--ink);
+  background: var(--paper-soft);
   font-family: var(--serif);
   font-weight: 300;
 }
@@ -43,7 +42,7 @@ main {
   overflow: clip;
   display: flex;
   justify-content: center;
-  background: #f7f3ee;
+  background: var(--paper-soft);
 }
 
 .invitation {
@@ -52,16 +51,22 @@ main {
   width: min(100%, 900px);
   overflow: hidden;
   background: var(--paper);
-  border: 1px solid rgb(189 147 96 / 24%);
+  border: 1px solid var(--jade-line);
+}
+
+.paper-texture,
+.opening-card::before {
+  position: absolute;
+  inset: 0;
+  background: url("assets/bg.webp") center top / 900px auto repeat-y;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
 }
 
 .paper-texture {
-  position: absolute;
-  inset: 0;
   z-index: -10;
-  background: var(--paper) url("assets/bg.webp") center top / 900px auto repeat-y;
-  opacity: 0.1;
-  pointer-events: none;
 }
 
 .section {
@@ -69,61 +74,48 @@ main {
 }
 
 .hero {
-  min-height: 820px;
+  padding: 36px 16px 44px;
   display: grid;
   place-items: center;
   overflow: hidden;
 }
 
-.flower {
-  position: absolute;
-  opacity: 0.58;
-  pointer-events: none;
-  user-select: none;
+.hero-panel,
+.opening-panel {
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
 }
 
-.flower,
-.opening-flower,
+.hero-panel {
+  width: min(100%, 545px);
+}
+
 .hero-frame,
-.opening-frame,
-.side-ornament,
-.calendar-wrap > img,
-.venue-pattern {
-  filter: saturate(.68) sepia(.08) brightness(1.04);
-}
-
-.flower-hero {
-  z-index: 1;
-  width: 54%;
-  top: -115px;
-  right: -38px;
-}
-
-.hero-frame {
-  position: absolute;
-  z-index: 1;
-  width: min(82%, 690px);
-  top: 38px;
-  left: 50%;
-  transform: translateX(-50%);
+.opening-frame {
+  display: block;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
   pointer-events: none;
+}
+
+.hero-copy,
+.opening-copy {
+  grid-area: 1 / 1;
+  z-index: 1;
+  width: 70%;
+  text-align: center;
+  color: var(--jade-dark);
 }
 
 .hero-copy {
-  position: absolute;
-  top: 55%;
-  left: 50%;
-  z-index: 2;
-  width: 100%;
-  margin: 0;
-  text-align: center;
-  color: var(--gold);
-  transform: translate(-50%, -50%);
+  padding: 12px 0;
 }
 
 .eyebrow {
   margin: 0 0 20px;
-  font-size: 18px;
+  font-size: clamp(11px, 3.1cqi, 17px);
   letter-spacing: 0.18em;
   font-weight: 700;
 }
@@ -133,7 +125,7 @@ main {
   flex-direction: column;
   align-items: center;
   margin: 0;
-  font-size: clamp(44px, 7vw, 66px);
+  font-size: clamp(20px, 8.9cqi, 48px);
   line-height: 1.16;
   font-weight: 400;
 }
@@ -163,17 +155,17 @@ main {
   position: absolute;
   z-index: -1;
   width: 26%;
-  opacity: 0.55;
+  opacity: 0.42;
   pointer-events: none;
 }
 
 .side-ornament-left {
-  left: -12px;
+  left: -7%;
   top: 355px;
 }
 
 .side-ornament-right {
-  right: -12px;
+  right: -7%;
   top: 220px;
   transform: scaleX(-1);
 }
@@ -182,7 +174,7 @@ main {
 .gallery-section h2,
 .venue h2 {
   margin: 0;
-  color: var(--gold);
+  color: var(--jade);
   font-family: var(--serif);
   font-size: 27px;
   line-height: 1.5;
@@ -191,7 +183,7 @@ main {
 
 .greeting p {
   margin: 30px 0 0;
-  color: var(--gold-dark);
+  color: var(--jade-dark);
   font-size: 18px;
   line-height: 1.55;
 }
@@ -202,7 +194,7 @@ main {
 
 .person h3 {
   margin: 0;
-  color: var(--olive);
+  color: var(--ink);
   font-size: 58px;
   font-weight: 400;
   line-height: 1.14;
@@ -217,7 +209,7 @@ main {
 
 .couple-ampersand {
   margin: 14px 0;
-  color: var(--gold);
+  color: var(--jade);
   font-size: 42px;
 }
 
@@ -227,7 +219,8 @@ main {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  color: var(--olive);
+  width: min(100%, 470px);
+  color: var(--ink);
   font-size: 18px;
 }
 
@@ -241,43 +234,47 @@ main {
 }
 
 .ceremony-date > strong {
-  color: var(--gold);
+  color: var(--jade);
   font-size: 30px;
   font-weight: 400;
 }
 
 .date-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  gap: 25px;
+  column-gap: clamp(8px, 2.6vw, 24px);
+  width: 100%;
   margin: 4px 0;
-  color: var(--olive);
-  font-size: 15px;
+  color: var(--ink);
+  font-size: clamp(10px, 2.6vw, 14px);
   font-weight: 700;
+  line-height: 1.3;
 }
 
-.date-row b {
-  width: 1px;
-  height: 30px;
-  background: currentColor;
+.date-row span:first-child {
+  text-align: right;
 }
 
-.date-row em {
-  color: var(--gold);
-  font-size: 38px;
-  font-style: normal;
+.date-row span:last-child {
+  text-align: left;
+}
+
+.date-day {
+  padding-inline: clamp(8px, 2.5vw, 20px);
+  border-inline: 1px solid var(--jade-line);
+  color: var(--jade-dark);
+  font-size: clamp(32px, 7vw, 42px);
   font-weight: 400;
+  line-height: 1;
 }
 
-.year {
-  color: var(--gold);
+.ceremony-date > .year {
   font-size: 22px;
-  font-weight: 400;
 }
 
 .gallery-section {
-  min-height: 660px;
+  min-height: 850px;
   padding: 30px 24px 85px;
   text-align: center;
 }
@@ -286,38 +283,22 @@ main {
   margin-bottom: 60px;
 }
 
-.carousel {
-  position: relative;
-  width: 100%;
-  height: 430px;
-}
-
-.carousel-stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  perspective: 1200px;
-  overflow: hidden;
+.single-photo {
+  width: min(100%, 570px);
+  margin: 0 auto;
 }
 
 .photo-card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(64vw, 570px);
-  height: 390px;
+  width: 100%;
+  aspect-ratio: 3 / 4;
   padding: 0;
   overflow: hidden;
   border: 0;
   border-radius: 16px;
-  background: var(--taupe);
-  box-shadow: 0 20px 34px rgb(75 68 61 / 24%);
+  background: var(--jade-mist);
+  box-shadow: 0 20px 34px rgb(var(--jade-shadow) / 24%);
   cursor: pointer;
-  backface-visibility: hidden;
-  transform-style: preserve-3d;
-  transition: transform 850ms cubic-bezier(.22,.61,.36,1), opacity 700ms ease;
-  will-change: transform, opacity;
-  transform: translate(-50%, -50%);
+  transition: box-shadow 250ms ease, transform 250ms ease;
 }
 
 .photo-card img {
@@ -327,71 +308,9 @@ main {
   object-fit: cover;
 }
 
-.photo-card[data-position="active"] {
-  z-index: 3;
-  transform: translate(-50%, -50%) translateZ(80px);
-  opacity: 1;
-}
-
-.photo-card[data-position="left"] {
-  z-index: 2;
-  transform: translate(-92%, -50%) rotateY(42deg) scale(.83);
-  opacity: 0.9;
-}
-
-.photo-card[data-position="right"] {
-  z-index: 2;
-  transform: translate(-8%, -50%) rotateY(-42deg) scale(.83);
-  opacity: 0.9;
-}
-
-.photo-card[data-position="hidden"] {
-  z-index: 1;
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(.72);
-  opacity: 0;
-}
-
-.carousel-arrow {
-  position: absolute;
-  top: 50%;
-  z-index: 8;
-  width: 38px;
-  height: 38px;
-  border: 0;
-  border-radius: 50%;
-  color: var(--olive);
-  background: rgb(255 255 255 / 65%);
-  font-size: 30px;
-  line-height: 1;
-  cursor: pointer;
-  transform: translateY(-50%);
-}
-
-.carousel-arrow.prev { left: 13%; }
-.carousel-arrow.next { right: 13%; }
-
-.carousel-dots {
-  display: flex;
-  justify-content: center;
-  gap: 7px;
-  margin-top: 16px;
-}
-
-.carousel-dots button {
-  width: 9px;
-  height: 9px;
-  padding: 0;
-  border: 0;
-  border-radius: 99px;
-  background: rgb(189 169 155 / 42%);
-  cursor: pointer;
-  transition: width 250ms ease, background 250ms ease;
-}
-
-.carousel-dots button.active {
-  width: 24px;
-  background: var(--olive);
+.photo-card:hover {
+  box-shadow: 0 24px 42px rgb(var(--jade-shadow) / 30%);
+  transform: translateY(-3px);
 }
 
 .reception {
@@ -421,7 +340,7 @@ main {
 
 .reception h3 {
   margin: 2px 0 30px;
-  color: var(--gold);
+  color: var(--jade);
   font-size: 18px;
   letter-spacing: 0.07em;
 }
@@ -451,7 +370,7 @@ main {
 
 .countdown-section h2 {
   margin: 0 0 32px;
-  color: var(--gold);
+  color: var(--jade);
   font-size: 27px;
   font-weight: 400;
   letter-spacing: 0.06em;
@@ -467,15 +386,15 @@ main {
 
 .countdown-item {
   padding: 20px 8px 17px;
-  border: 1px solid rgb(189 147 96 / 24%);
+  border: 1px solid var(--jade-line);
   border-radius: 14px;
-  background: rgb(248 243 236 / 64%);
-  box-shadow: 0 12px 24px rgb(75 68 61 / 8%);
+  background: var(--paper-soft);
+  box-shadow: 0 12px 24px rgb(var(--jade-shadow) / 8%);
 }
 
 .countdown-item strong {
   display: block;
-  color: var(--gold);
+  color: var(--jade);
   font-size: clamp(32px, 5vw, 46px);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
@@ -485,7 +404,7 @@ main {
 .countdown-item span {
   display: block;
   margin-top: 9px;
-  color: var(--olive);
+  color: var(--ink);
   font-family: var(--ui);
   font-size: 11px;
   font-weight: 600;
@@ -512,6 +431,8 @@ main {
   width: 100%;
   height: 100%;
   object-fit: fill;
+  filter: grayscale(1) sepia(.45) hue-rotate(88deg) saturate(1.3);
+  opacity: 0.8;
   pointer-events: none;
 }
 
@@ -526,7 +447,7 @@ main {
 
 .calendar h2 {
   margin: 0 0 20px;
-  color: var(--olive);
+  color: var(--ink);
   font-size: 18px;
 }
 
@@ -540,8 +461,8 @@ main {
 
 .weekdays {
   padding-bottom: 9px;
-  border-bottom: 2px solid var(--gold);
-  color: rgb(133 138 116 / 72%);
+  border-bottom: 2px solid var(--jade-line);
+  color: var(--ink);
   font-size: 12px;
 }
 
@@ -576,153 +497,16 @@ main {
   width: 34px;
   height: 31px;
   content: "";
-  background: var(--gold);
+  background: var(--jade);
   clip-path: polygon(50% 96%, 7% 55%, 3% 35%, 8% 19%, 20% 8%, 35% 7%, 50% 21%, 65% 7%, 80% 8%, 92% 19%, 97% 35%, 93% 55%);
   transform: translate(-50%, -49%);
 }
 
 .calendar-link {
   margin-top: -14px;
-  color: var(--olive);
+  color: var(--ink);
   font-size: 16px;
   text-underline-offset: 3px;
-}
-
-.rsvp-section {
-  min-height: 590px;
-  padding: 38px 24px 60px;
-  display: grid;
-  place-items: center;
-}
-
-.rsvp-card {
-  width: min(100%, 450px);
-  padding: 36px 32px;
-  border-radius: 15px;
-  color: var(--ink);
-  background: rgb(248 243 236 / 90%);
-  box-shadow: 0 18px 28px rgb(75 68 61 / 17%);
-  font-family: var(--ui);
-}
-
-.rsvp-card h2 {
-  margin: 0 0 10px;
-  font-size: 20px;
-  line-height: 1.4;
-}
-
-.rsvp-card > p {
-  margin: 0 0 24px;
-  color: #665d55;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.rsvp-card > label,
-.rsvp-card legend {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.rsvp-card > input {
-  width: 100%;
-  height: 47px;
-  margin-bottom: 22px;
-  padding: 0 16px;
-  border: 1px solid rgb(189 169 155 / 65%);
-  border-radius: 12px;
-  color: var(--ink);
-  background: rgb(248 243 236 / 76%);
-  outline: none;
-}
-
-.rsvp-card > input:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgb(189 147 96 / 18%);
-}
-
-.rsvp-card fieldset {
-  margin: 0 0 14px;
-  padding: 0;
-  border: 0;
-}
-
-.choice {
-  position: relative;
-  min-height: 56px;
-  margin-bottom: 10px;
-  padding: 10px 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid rgb(189 169 155 / 55%);
-  border-radius: 12px;
-  background: rgb(227 197 160 / 18%);
-  cursor: pointer;
-  font-size: 13px;
-}
-
-.choice input {
-  position: absolute;
-  opacity: 0;
-}
-
-.choice-icon {
-  width: 32px;
-  height: 32px;
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--olive);
-  background: rgb(133 138 116 / 14%);
-  font-size: 18px;
-}
-
-.choice:has(input:checked) {
-  border-color: rgb(195 144 138 / 68%);
-  background: rgb(195 144 138 / 12%);
-}
-
-.choice:has(input:checked) .choice-icon {
-  color: #fff;
-  background: var(--rose);
-}
-
-.confirm-button {
-  width: 100%;
-  height: 48px;
-  border: 0;
-  border-radius: 12px;
-  color: #fff;
-  background: var(--rose);
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 700;
-  transition: background 200ms ease, transform 200ms ease;
-}
-
-.confirm-button:not(:disabled):hover {
-  background: var(--olive);
-  transform: translateY(-1px);
-}
-
-.confirm-button:disabled {
-  cursor: wait;
-  opacity: 0.68;
-}
-
-.form-message {
-  min-height: 18px;
-  margin: 12px 0 0 !important;
-  color: var(--olive) !important;
-  text-align: center;
-}
-
-.form-message.error {
-  color: #9b5f5a !important;
 }
 
 .venue {
@@ -733,10 +517,9 @@ main {
 }
 
 .venue-pattern {
-  width: 190px;
+  width: 92px;
   height: auto;
-  margin-bottom: -3px;
-  opacity: 0.55;
+  margin-bottom: 6px;
 }
 
 .venue h2 {
@@ -750,10 +533,20 @@ main {
 
 .venue-address {
   margin: 0 0 18px;
-  color: var(--olive);
+  color: var(--ink);
   font-size: 14px;
   font-style: normal;
   line-height: 1.45;
+}
+
+.venue-contact {
+  display: block;
+  margin-top: 5px;
+}
+
+.venue-contact a {
+  color: var(--jade-dark);
+  text-underline-offset: 2px;
 }
 
 .map-frame {
@@ -761,14 +554,14 @@ main {
   height: 410px;
   margin: auto;
   overflow: hidden;
-  border-top: 1px solid rgb(189 147 96 / 30%);
+  border-top: 1px solid var(--jade-line);
 }
 
 .map-frame iframe {
   width: 100%;
   height: 100%;
   border: 0;
-  filter: sepia(.1) saturate(.75);
+  filter: saturate(.85);
 }
 
 .closing {
@@ -784,9 +577,12 @@ main {
 }
 
 .flower-closing {
+  position: absolute;
   width: 34.67%;
   left: -42px;
   bottom: -70px;
+  opacity: 0.72;
+  pointer-events: none;
   transform: rotate(18deg);
 }
 
@@ -794,7 +590,7 @@ main {
   position: relative;
   z-index: 1;
   margin: 0;
-  color: var(--gold-dark);
+  color: var(--jade-dark);
   font-size: 18px;
   line-height: 1.6;
   text-align: center;
@@ -804,7 +600,7 @@ main {
 .closing span {
   position: relative;
   z-index: 1;
-  color: rgb(133 138 116 / 68%);
+  color: var(--ink);
   font-size: 21px;
   line-height: 1.35;
   text-align: center;
@@ -823,8 +619,8 @@ main {
   border: 3px solid rgb(255 255 255 / 70%);
   border-radius: 50%;
   color: #fff;
-  background: var(--rose);
-  box-shadow: 0 8px 18px rgb(75 68 61 / 22%);
+  background: var(--jade);
+  box-shadow: 0 8px 18px rgb(var(--jade-shadow) / 22%);
   cursor: pointer;
 }
 
@@ -862,7 +658,7 @@ main {
   padding: 7px 10px;
   border-radius: 7px;
   color: #fff;
-  background: rgb(75 68 61 / 86%);
+  background: var(--jade-dark);
   font-family: var(--ui);
   font-size: 11px;
   opacity: 0;
@@ -896,22 +692,19 @@ main {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: var(--paper) url("assets/bg.webp") center / max(100vw, 1500px) auto;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, var(--paper-soft), var(--paper) 64%, var(--jade-mist));
 }
 
-.opening-card::after {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+.opening-card::before {
+  z-index: -1;
   content: "";
-  background: rgb(235 226 216 / 94%);
-  pointer-events: none;
+  background-size: max(100vw, 900px) auto;
 }
 
 .opening-flower {
   position: absolute;
-  z-index: 1;
-  width: clamp(360px, 31vw, 590px);
+  width: clamp(180px, 30vw, 440px);
   height: auto;
   opacity: 0.16;
   pointer-events: none;
@@ -919,35 +712,25 @@ main {
 }
 
 .opening-flower-top {
-  top: clamp(-320px, -16vw, -220px);
-  right: clamp(-125px, -4vw, -35px);
+  top: -12%;
+  right: -7%;
+  transform: rotate(22deg);
 }
 
 .opening-flower-bottom {
-  bottom: clamp(-420px, -23vw, -260px);
-  left: clamp(-190px, -9vw, -70px);
+  bottom: -14%;
+  left: -8%;
+  transform: rotate(195deg);
 }
 
-.opening-frame {
-  position: absolute;
-  top: 51.5%;
-  left: 50%;
+.opening-panel {
+  position: relative;
   z-index: 1;
-  width: auto;
-  height: min(92vh, 1293px);
-  max-width: 76vw;
-  object-fit: contain;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
+  width: min(94vw, 61svh, 570px);
 }
 
 .opening-copy {
-  position: relative;
-  z-index: 2;
-  width: min(70vw, 850px);
-  text-align: center;
-  color: var(--gold);
-  transform: translateY(10px);
+  width: 68%;
 }
 
 .opening h1 {
@@ -955,45 +738,45 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: clamp(48px, 4.3vw, 76px);
-  line-height: 1.08;
+  font-size: clamp(14px, 6.7cqi, 38px);
+  line-height: 1.14;
   font-weight: 400;
   text-transform: uppercase;
 }
 
+.opening h1 span {
+  white-space: nowrap;
+}
+
 .opening h1 i {
-  margin: 39px 0;
-  font-size: 38px;
+  margin: clamp(4px, 2.4cqi, 14px) 0;
+  font-size: clamp(14px, 4.4cqi, 25px);
   font-weight: 400;
 }
 
 .open-button {
-  position: absolute;
-  top: calc(100% + 42px);
-  left: 50%;
-  z-index: 3;
-  min-width: 138px;
-  padding: 12px 30px 11px;
-  border: 1px solid var(--gold);
+  min-width: 110px;
+  margin-top: clamp(10px, 5.5cqi, 32px);
+  padding: 10px 20px;
+  border: 1px solid var(--jade);
   border-radius: 999px;
-  color: var(--gold);
-  background: rgb(227 197 160 / 25%);
-  box-shadow: 0 7px 18px rgb(75 68 61 / 12%);
+  color: var(--jade-dark);
+  background: var(--paper-soft);
+  box-shadow: 0 7px 18px rgb(var(--jade-shadow) / 12%);
   cursor: pointer;
-  font-size: 14px;
+  font-size: clamp(12px, 2.8cqi, 14px);
   font-weight: 700;
   letter-spacing: 0.22em;
   text-indent: 0.22em;
   text-transform: uppercase;
-  transform: translateX(-50%);
   transition: color 220ms ease, background 220ms ease, box-shadow 220ms ease, opacity 250ms ease, transform 250ms ease;
 }
 
 .open-button:hover {
   color: #fff;
-  background: var(--gold);
-  box-shadow: 0 9px 22px rgb(75 68 61 / 20%);
-  transform: translateX(-50%) translateY(-2px);
+  background: var(--jade);
+  box-shadow: 0 9px 22px rgb(var(--jade-shadow) / 20%);
+  transform: translateY(-2px);
 }
 
 .open-button:disabled {
@@ -1002,11 +785,11 @@ main {
 
 .opening.is-opening .open-button {
   opacity: 0;
-  transform: translateX(-50%) scale(0.86);
+  transform: scale(0.86);
 }
 
 .open-button:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--jade);
   outline-offset: 4px;
 }
 
@@ -1024,7 +807,7 @@ main {
   font-size: clamp(12px, 1.3vw, 22px);
   line-height: 1;
   opacity: 0;
-  filter: drop-shadow(0 2px 2px rgb(75 68 61 / 14%));
+  filter: drop-shadow(0 2px 2px rgb(var(--jade-shadow) / 14%));
   transform: translate(-50%, -50%) scale(0.2);
   animation: flower-confetti-burst 1250ms cubic-bezier(.12,.7,.28,1) forwards;
 }
@@ -1057,9 +840,7 @@ main {
 
 .lightbox[open] {
   display: grid;
-  grid-template-columns: 45px 1fr 45px;
-  align-items: center;
-  gap: 20px;
+  place-items: center;
 }
 
 .lightbox img {
@@ -1070,8 +851,7 @@ main {
   box-shadow: 0 28px 80px #000;
 }
 
-.lightbox-close,
-.lightbox-arrow {
+.lightbox-close {
   border: 0;
   color: #fff;
   background: transparent;
@@ -1085,23 +865,17 @@ main {
   font-size: 40px;
 }
 
-.lightbox-arrow { font-size: 48px; }
-
 @media (max-width: 600px) {
   .invitation { width: min(100%, 480px); border: 0; }
   .paper-texture { background-size: 600px auto; }
-  .hero { min-height: 540px; }
-  .flower-hero { width: 63%; top: -38px; right: -34px; }
-  .hero-frame { top: 22px; width: 92%; }
-  .hero-copy { top: 50%; }
-  .eyebrow { font-size: 12px; margin-bottom: 10px; }
-  .hero h1 { font-size: 37px; }
+  .hero { padding: 22px 10px 35px; }
+  .eyebrow { margin-bottom: 10px; }
   .hero h1 i { margin: 5px 0; font-size: 22px; }
 
   .story { min-height: 950px; padding: 22px 14px 50px; }
   .side-ornament { width: 34%; }
-  .side-ornament-left { top: 285px; left: -20px; }
-  .side-ornament-right { top: 175px; right: -20px; }
+  .side-ornament-left { top: 285px; left: -9%; }
+  .side-ornament-right { top: 175px; right: -9%; }
   .greeting h2, .gallery-section h2, .venue h2 { font-size: 20px; }
   .greeting p { margin-top: 22px; font-size: 15px; line-height: 1.55; }
   .couple { margin-top: 32px; }
@@ -1109,20 +883,11 @@ main {
   .person p { margin-top: 8px; font-size: 9px; }
   .couple-ampersand { margin: 9px 0; font-size: 31px; }
   .ceremony-date { margin-top: 24px; gap: 8px; font-size: 16px; }
-  .date-row { gap: 14px; font-size: 11px; }
-  .date-row b { height: 22px; }
-  .date-row em { font-size: 31px; }
 
-  .gallery-section { min-height: 430px; padding: 12px 10px 55px; }
+  .gallery-section { min-height: 600px; padding: 12px 16px 55px; }
   .gallery-section h2 { margin-bottom: 28px; }
-  .carousel { height: 270px; }
-  .photo-card { width: 88vw; max-width: 350px; height: auto; aspect-ratio: 3 / 2; border-radius: 13px; }
-  .photo-card img { object-fit: contain; }
-  .photo-card[data-position="left"] { transform: translate(-97%, -50%) rotateY(42deg) scale(.76); }
-  .photo-card[data-position="right"] { transform: translate(-3%, -50%) rotateY(-42deg) scale(.76); }
-  .carousel-arrow { width: 30px; height: 30px; font-size: 24px; }
-  .carousel-arrow.prev { left: 10%; }
-  .carousel-arrow.next { right: 10%; }
+  .single-photo { max-width: 380px; }
+  .photo-card { border-radius: 13px; }
 
   .countdown-section { min-height: 220px; padding: 20px 12px 48px; }
   .countdown-section h2 { margin-bottom: 24px; font-size: 20px; }
@@ -1141,30 +906,15 @@ main {
   .calendar-grid .wedding-day::before { width: 28px; height: 26px; }
   .calendar-link { margin-top: -8px; font-size: 13px; }
 
-  .rsvp-section { min-height: 535px; padding: 25px 20px 45px; }
-  .rsvp-card { padding: 29px 24px; }
-  .rsvp-card h2 { font-size: 18px; }
-  .choice { min-height: 50px; }
-
   .venue { min-height: 620px; padding: 65px 18px 32px; }
-  .venue-pattern { width: 150px; }
+  .venue-pattern { width: 76px; }
   .map-frame { height: 390px; }
 
   .closing { min-height: 480px; padding: 150px 12% 45px; }
   .flower-closing { width: 44%; left: -36px; bottom: -40px; }
   .closing p { font-size: 15px; }
 
-  .opening-frame { width: 92vw; height: auto; max-width: none; }
-  .opening-copy { width: 78vw; }
-  .opening h1 { font-size: clamp(34px, 10vw, 46px); }
-  .opening h1 i { margin: 22px 0; font-size: 28px; }
-  .open-button { top: calc(100% + 30px); min-width: 124px; padding: 10px 25px 9px; font-size: 12px; }
-  .opening-flower { width: 75vw; }
-  .opening-flower-top { top: -43vw; right: -24vw; }
-  .opening-flower-bottom { bottom: -47vw; left: -29vw; }
   .lightbox { padding: 36px 12px; }
-  .lightbox[open] { grid-template-columns: 28px 1fr 28px; gap: 4px; }
-  .lightbox-arrow { font-size: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

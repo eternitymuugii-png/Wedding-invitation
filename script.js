@@ -1,20 +1,11 @@
-const photos = [
-  "assets/photo-1.jpg?v=20260907-3",
-  "assets/photo-2.jpg?v=20260907-3",
-  "assets/photo-3.jpg?v=20260907-3",
-  "assets/photo-4.jpg?v=20260908-1",
-  "assets/photo-5.jpg?v=20260908-1",
-];
-
 const opening = document.querySelector("#opening");
 const openButton = document.querySelector("#openInvitation");
 const flowerConfetti = document.querySelector("#flowerConfetti");
 const music = document.querySelector("#music");
 const musicButton = document.querySelector("#musicButton");
 const musicTip = document.querySelector("#musicTip");
+const musicStartSeconds = 95;
 
-let activeSlide = 0;
-let lightboxSlide = 0;
 let musicPlaying = false;
 let autoScrollFrame;
 let autoScrollLastTime;
@@ -30,6 +21,7 @@ function setMusicState(playing) {
 
 async function playMusic() {
   try {
+    if (music.currentTime === 0) music.currentTime = musicStartSeconds;
     await music.play();
     setMusicState(true);
   } catch {
@@ -43,7 +35,7 @@ function releaseFlowerConfetti() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const symbols = ["✿", "❀", "❁", "✦"];
-  const colors = ["#858a74", "#ebe2d8", "#c3908a", "#e3c5a0", "#bd9360", "#bda99b"];
+  const colors = ["#36735d", "#79ab95", "#a5ceba", "#cce4d6", "#f3faf5", "#e6cdd0"];
   const origin = openButton.getBoundingClientRect();
   const originX = origin.left + origin.width / 2;
   const originY = origin.top + origin.height / 2;
@@ -151,12 +143,12 @@ const leadingBlanks = 1;
 for (let index = 0; index < leadingBlanks; index += 1) {
   calendarGrid.append(document.createElement("span"));
 }
-for (let day = 1; day <= 30; day += 1) {
+for (let day = 1; day <= 31; day += 1) {
   const cell = document.createElement("span");
   cell.textContent = String(day);
-  if (day === 23) {
+  if (day === 16) {
     cell.className = "wedding-day";
-    cell.setAttribute("aria-label", "Хуримын өдөр, есдүгээр сарын 23");
+    cell.setAttribute("aria-label", "Хуримын өдөр, арван хоёрдугаар сарын 16");
   }
   calendarGrid.append(cell);
 }
@@ -166,7 +158,7 @@ const countdownDays = document.querySelector("#countdownDays");
 const countdownHours = document.querySelector("#countdownHours");
 const countdownMinutes = document.querySelector("#countdownMinutes");
 const countdownSeconds = document.querySelector("#countdownSeconds");
-const weddingTime = new Date("2026-09-23T17:00:00+08:00").getTime();
+const weddingTime = new Date("2026-12-16T17:00:00+08:00").getTime();
 let countdownTimer;
 
 function updateCountdown() {
@@ -193,158 +185,12 @@ if (weddingTime > Date.now()) {
   countdownTimer = window.setInterval(updateCountdown, 1000);
 }
 
-const photoCards = [...document.querySelectorAll(".photo-card")];
-const dots = [...document.querySelectorAll(".carousel-dots button")];
-const carousel = document.querySelector("#carousel");
-let autoplayTimer;
-
-function updateCarousel() {
-  photoCards.forEach((card, index) => {
-    const relative = (index - activeSlide + photoCards.length) % photoCards.length;
-    const position = relative === 0
-      ? "active"
-      : relative === 1
-        ? "right"
-        : relative === photoCards.length - 1
-          ? "left"
-          : "hidden";
-    card.dataset.position = position;
-    card.setAttribute("aria-current", position === "active" ? "true" : "false");
-    card.setAttribute("aria-hidden", position === "hidden" ? "true" : "false");
-    card.tabIndex = position === "hidden" ? -1 : 0;
-  });
-  dots.forEach((dot, index) => dot.classList.toggle("active", index === activeSlide));
-}
-
-function stepCarousel(direction) {
-  activeSlide = (activeSlide + direction + photos.length) % photos.length;
-  updateCarousel();
-}
-
-function startCarouselAutoplay() {
-  window.clearInterval(autoplayTimer);
-  autoplayTimer = window.setInterval(() => {
-    if (!document.hidden && !lightbox.open) stepCarousel(1);
-  }, 1500);
-}
-
-function restartCarouselAutoplay() {
-  startCarouselAutoplay();
-}
-
-document.querySelector(".carousel-arrow.prev").addEventListener("click", () => {
-  stepCarousel(-1);
-  restartCarouselAutoplay();
-});
-document.querySelector(".carousel-arrow.next").addEventListener("click", () => {
-  stepCarousel(1);
-  restartCarouselAutoplay();
-});
-dots.forEach((dot) => dot.addEventListener("click", () => {
-  activeSlide = Number(dot.dataset.slide);
-  updateCarousel();
-  restartCarouselAutoplay();
-}));
-
 const lightbox = document.querySelector("#lightbox");
-const lightboxImage = document.querySelector("#lightboxImage");
+const photoCard = document.querySelector(".photo-card");
 
-function setLightboxPhoto(index) {
-  lightboxSlide = (index + photos.length) % photos.length;
-  lightboxImage.src = photos[lightboxSlide];
-  lightboxImage.alt = `Хуримын зураг ${lightboxSlide + 1}`;
-}
-
-photoCards.forEach((card) => card.addEventListener("click", () => {
-  const index = Number(card.dataset.index);
-  if (index !== activeSlide) {
-    activeSlide = index;
-    updateCarousel();
-    return;
-  }
-  setLightboxPhoto(index);
-  lightbox.showModal();
-}));
+photoCard.addEventListener("click", () => lightbox.showModal());
 
 document.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
-document.querySelector(".lightbox-prev").addEventListener("click", () => setLightboxPhoto(lightboxSlide - 1));
-document.querySelector(".lightbox-next").addEventListener("click", () => setLightboxPhoto(lightboxSlide + 1));
 lightbox.addEventListener("click", (event) => {
   if (event.target === lightbox) lightbox.close();
 });
-carousel.addEventListener("mouseenter", () => window.clearInterval(autoplayTimer));
-carousel.addEventListener("mouseleave", startCarouselAutoplay);
-carousel.addEventListener("focusin", () => window.clearInterval(autoplayTimer));
-carousel.addEventListener("focusout", startCarouselAutoplay);
-
-const rsvpForm = document.querySelector("#rsvpForm");
-const formMessage = document.querySelector("#formMessage");
-const confirmRsvp = document.querySelector("#confirmRsvp");
-
-function getSupabaseConfig() {
-  const config = window.SUPABASE_CONFIG || {};
-  const url = String(config.url || "").trim().replace(/\/+$/, "");
-  const publishableKey = String(config.publishableKey || "").trim();
-
-  if (!/^https?:\/\//.test(url) || !publishableKey || publishableKey.startsWith("YOUR_")) {
-    throw new Error("Supabase is not configured");
-  }
-
-  return { url, publishableKey };
-}
-
-async function saveRsvp(guestName, attending) {
-  const { url, publishableKey } = getSupabaseConfig();
-  const headers = {
-    apikey: publishableKey,
-    "Content-Type": "application/json",
-    Prefer: "return=minimal",
-  };
-
-  // Legacy anon keys are JWTs and remain compatible with Bearer authentication.
-  if (publishableKey.startsWith("eyJ")) {
-    headers.Authorization = `Bearer ${publishableKey}`;
-  }
-
-  const response = await fetch(`${url}/rest/v1/wedding_rsvps`, {
-    method: "POST",
-    headers,
-    body: JSON.stringify({ guest_name: guestName, attending }),
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    throw new Error(`Supabase RSVP request failed with status ${response.status}`);
-  }
-}
-
-rsvpForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const data = new FormData(rsvpForm);
-  const guest = String(data.get("guestName") || "").trim();
-  const attending = data.get("attending") === "yes";
-
-  confirmRsvp.disabled = true;
-  confirmRsvp.textContent = "Илгээж байна…";
-  formMessage.classList.remove("error");
-  formMessage.textContent = "";
-
-  try {
-    await saveRsvp(guest, attending);
-    formMessage.textContent = attending
-      ? `Баярлалаа, ${guest}. Тантай хамт баяраа тэмдэглэхийг тэсэн ядан хүлээж байна!`
-      : `Мэдэгдсэнд баярлалаа, ${guest}.`;
-    rsvpForm.reset();
-  } catch (error) {
-    formMessage.classList.add("error");
-    formMessage.textContent = error.message === "Supabase is not configured"
-      ? "RSVP тохиргоо хараахан хийгдээгүй байна."
-      : "Илгээхэд алдаа гарлаа. Та дахин оролдоно уу.";
-  } finally {
-    confirmRsvp.disabled = false;
-    confirmRsvp.textContent = "Баталгаажуулах";
-  }
-});
-
-updateCarousel();
-startCarouselAutoplay();
